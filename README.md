@@ -8,11 +8,18 @@ Analyzes beacon-like telemetry narratives and returns prioritized anomaly findin
 
 ## Architecture
 
-
+```mermaid
+flowchart LR
+  Events["Input Events"] --> Core["Analysis Core"]
+  Core --> API["HTTP API"]
+  Core --> Findings["Risk Findings"]
+```
 
 ## Quickstart
 
-FAIL	./... [setup failed]
-FAIL
+```bash
+go test ./...
+go run ./cmd/server
+```
 
-Endpoint: 
+Endpoint: `POST /v1/beacon/analyze`

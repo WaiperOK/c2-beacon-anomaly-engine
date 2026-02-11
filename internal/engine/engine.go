@@ -2,11 +2,14 @@ package engine
 
 import "strings"
 
-type Input struct{ Text string }
+type Input struct {
+	Text string
+}
+
 type Finding struct {
-	Category string
-	Score    float64
-	Summary  string
+	Category string  `json:"category"`
+	Score    float64 `json:"score"`
+	Summary  string  `json:"summary"`
 }
 
 func Analyze(in Input) Finding {

@@ -2,12 +2,15 @@ package main
 
 import (
 	"encoding/json"
-	"github.com/WaiperOK/c2-beacon-anomaly-engine/internal/engine"
 	"log"
 	"net/http"
+
+	"github.com/WaiperOK/c2-beacon-anomaly-engine/internal/engine"
 )
 
-type request struct{ Text string }
+type request struct {
+	Text string `json:"text"`
+}
 
 func main() {
 	http.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
@@ -24,7 +27,9 @@ func main() {
 			http.Error(w, "invalid_json", http.StatusBadRequest)
 			return
 		}
-		_ = json.NewEncoder(w).Encode(engine.Analyze(engine.Input{Text: req.Text}))
+		out := engine.Analyze(engine.Input{Text: req.Text})
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(out)
 	})
 	log.Println("c2-beacon-anomaly-engine listening on :8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
